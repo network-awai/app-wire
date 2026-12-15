@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-wire
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.wirecorridor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-wire")
+  (:iri-base "https://itonami.cloud/ns/wire-corridor#")
+
+  (class :wire-corridor/WireCorridor
+    (:extends [:kotoba/Resource])
+    (:implements [:wire-corridor/DomainGovernedArtifact])
+    (:primary-key :wire-corridor/corridorId)
+    (:required [:wire-corridor/corridorId :wire-corridor/corridorName :wire-corridor/bandwidthMbps :wire-corridor/latencyMs :wire-corridor/isActive :wire-corridor/lastModified :wire-corridor/routeId :wire-corridor/publicationId :wire-corridor/entryId])
+    (:invariant "A CorridorPath must connect at least two AiueoNodes and traverse exactly one WireCorridor.")
+    (:meaning "Represents the logical path through the Wire Corridor network topology."))
+
+  (class :wire-corridor/AiueoNode
+    (:extends [:kotoba/Resource])
+    (:implements [:wire-corridor/DomainGovernedArtifact])
+    (:primary-key :wire-corridor/nodeId)
+    (:required [:wire-corridor/nodeId :wire-corridor/nodeName :wire-corridor/nodeType :wire-corridor/capacityUnits :wire-corridor/isOnline :wire-corridor/registeredAt :wire-corridor/corridorId])
+    (:invariant "An AiueoGraphEdge must have a unique source and destination node pair with no self-loops.")
+    (:meaning "Models the directed edge between two AIUEO nodes in the network graph."))
+
+  (class :wire-corridor/WirePublication
+    (:extends [:kotoba/Resource])
+    (:implements [:wire-corridor/DomainGovernedArtifact])
+    (:primary-key :wire-corridor/publicationId)
+    (:required [:wire-corridor/publicationId :wire-corridor/publicationTitle :wire-corridor/artifactFormat :wire-corridor/version :wire-corridor/isPublished :wire-corridor/publishedAt])
+    (:invariant "A PublicationManifest must include artifactFormat, version, and a valid publishedAt timestamp.")
+    (:meaning "Encapsulates the metadata and provenance of a published Wire artifact."))
+
+  (class :wire-corridor/CorridorRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:wire-corridor/DomainGovernedArtifact])
+    (:primary-key :wire-corridor/routeId)
+    (:required [:wire-corridor/routeId :wire-corridor/routeName :wire-corridor/hopCount :wire-corridor/totalLatencyMs :wire-corridor/isPrimary])
+    (:invariant "A RouteTopology must be acyclic and contain at least one primary CorridorRoute.")
+    (:meaning "Defines the structural arrangement of corridors and nodes forming a route."))
+
+  (class :wire-corridor/WireComponent
+    (:extends [:kotoba/Resource])
+    (:implements [:wire-corridor/DomainGovernedArtifact])
+    (:primary-key :wire-corridor/componentId)
+    (:required [:wire-corridor/componentId :wire-corridor/componentName :wire-corridor/runtimeTarget :wire-corridor/bundleSizeKb :wire-corridor/isEnabled :wire-corridor/deployedAt :wire-corridor/nodeId])
+    (:invariant "A ComponentLifecycle must transition through registered, enabled, and deployed states in order.")
+    (:meaning "Tracks the state transitions of a WireComponent from registration to deployment."))
+
+  (class :wire-corridor/KotobaRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:wire-corridor/DomainGovernedArtifact])
+    (:primary-key :wire-corridor/entryId)
+    (:required [:wire-corridor/entryId :wire-corridor/conceptName :wire-corridor/mappedObjectType :wire-corridor/registryVersion :wire-corridor/isValid :wire-corridor/registeredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An entry in the Kotoba S-form registry mapping domain concepts to ontology types."))
+
+  (relation :wire-corridor/corridorContainsNode
+    (:from :wire-corridor/WireCorridor)
+    (:to :wire-corridor/AiueoNode)
+    (:foreign-key :wire-corridor/corridorId))
+
+  (relation :wire-corridor/routeTraversesCorridor
+    (:from :wire-corridor/CorridorRoute)
+    (:to :wire-corridor/WireCorridor)
+    (:foreign-key :wire-corridor/routeId))
+
+  (relation :wire-corridor/nodeHostsComponent
+    (:from :wire-corridor/AiueoNode)
+    (:to :wire-corridor/WireComponent)
+    (:foreign-key :wire-corridor/nodeId))
+
+  (relation :wire-corridor/publicationBelongsToCorridor
+    (:from :wire-corridor/WirePublication)
+    (:to :wire-corridor/WireCorridor)
+    (:foreign-key :wire-corridor/publicationId))
+
+  (relation :wire-corridor/registryEntryMapsConcept
+    (:from :wire-corridor/KotobaRegistryEntry)
+    (:to :wire-corridor/WireCorridor)
+    (:foreign-key :wire-corridor/entryId))
+
+  (action :wire-corridor/activate-corridor
+    (:target :wire-corridor/WireCorridor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isActive to true on a WireCorridor, making it available for routing."))
+
+  (action :wire-corridor/register-aiueo-node
+    (:target :wire-corridor/AiueoNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new AIUEO node in the network graph and sets isOnline to true."))
+
+  (action :wire-corridor/publish-wire-artifact
+    (:target :wire-corridor/WirePublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a WirePublication as published and records the publishedAt timestamp."))
+
+  (action :wire-corridor/deploy-wire-component
+    (:target :wire-corridor/WireComponent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables a WireComponent and records the deployedAt timestamp."))
+
+  (action :wire-corridor/validate-kotoba-entry
+    (:target :wire-corridor/KotobaRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs validation on a KotobaRegistryEntry and updates the isValid flag."))
+
+)
