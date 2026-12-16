@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WireCorridor } from './WireCorridor.js';
+import type { WireComponent } from './WireComponent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,31 @@ import type {
 
 export namespace KotobaRegistryEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'conceptName'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entryId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
-    | 'mappedObjectType'
-    | 'registeredAt'
-    | 'registryVersion'
+    | 'isValidated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
+    | 'validatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly corridors: WireCorridor.ObjectSet;
+    readonly components: WireComponent.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +63,9 @@ export namespace KotobaRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EntityId'
      */
-    readonly entryId: $PropType['string'];
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,33 +81,33 @@ export namespace KotobaRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'IsValidated'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly isValidated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MappedObjectType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mappedObjectType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RegistryVersion'
-     */
-    readonly registryVersion: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidatedAt'
+     */
+    readonly validatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +135,16 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KotobaRegistryEntry';
-  primaryKeyApiName: 'entryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KotobaRegistryEntry.ObjectSet;
     props: KotobaRegistryEntry.Props;
     linksType: KotobaRegistryEntry.Links;
     strictProps: KotobaRegistryEntry.StrictProps;
-    requiredProps: 'entryId';
+    requiredProps: 'entityId';
     apiName: 'KotobaRegistryEntry';
-    description: 'An entry in the Kotoba S-form registry mapping domain concepts to ontology types.';
+    description: 'A validated entry in the Kotoba S-form registry, binding domain concepts to ontology definitions.';
     displayName: 'Kotoba Registry Entry';
     icon: {
       type: 'blueprint';
@@ -146,18 +153,24 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      corridors: $ObjectMetadata.Link<WireCorridor, true>;
+      components: $ObjectMetadata.Link<WireComponent, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +192,9 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EntityId'
        */
-      entryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +210,21 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'IsValidated'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MappedObjectType'
+       *   display name: 'OntologyVerificationState'
        */
-      mappedObjectType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RegistryVersion'
-       */
-      registryVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,13 +234,19 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ValidatedAt'
+       */
+      validatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KotobaRegistryEntry';
     status: 'ACTIVE';
-    titleProperty: 'entryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +256,7 @@ export const KotobaRegistryEntry = {
   type: 'object',
   apiName: 'KotobaRegistryEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KotobaRegistryEntry',

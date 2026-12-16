@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AiueoNode,
   CorridorRoute,
+  RepositoryAnchor,
   KotobaRegistryEntry,
+  SekaiShushuDomain,
   WireComponent,
   WireCorridor,
   WirePublication,

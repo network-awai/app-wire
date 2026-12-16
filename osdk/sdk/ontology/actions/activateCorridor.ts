@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateCorridor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bandwidthMbps: {
-      displayName: 'BandwidthMbps';
+    activatedAt: {
+      displayName: 'ActivatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'timestamp';
     };
-    corridorId: {
-      displayName: 'CorridorId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     corridorName: {
@@ -41,10 +41,10 @@ export namespace activateCorridor {
       nullable: false;
       type: 'boolean';
     };
-    entryId: {
-      displayName: 'EntryId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     executionMode: {
@@ -62,32 +62,26 @@ export namespace activateCorridor {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastModified: {
-      displayName: 'LastModified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    latencyMs: {
-      displayName: 'LatencyMs';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalNodeCount: {
+      displayName: 'TotalNodeCount';
+      multiplicity: false;
+      nullable: true;
       type: 'integer';
-    };
-    publicationId: {
-      displayName: 'PublicationId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    routeId: {
-      displayName: 'RouteId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -101,15 +95,21 @@ export namespace activateCorridor {
       nullable: false;
       type: 'string';
     };
+    wasmProvenanceHash: {
+      displayName: 'WasmProvenanceHash';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Sets isActive to true on a WireCorridor, making it available for routing.
+   * Activates a wire corridor for production use, validating that all contained nodes and routes are in a consistent state.
    */
   export interface Params {
-    readonly bandwidthMbps: ActionParam.PrimitiveType<'double'>;
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly corridorId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly corridorName: ActionParam.PrimitiveType<'string'>;
 
@@ -117,31 +117,31 @@ export namespace activateCorridor {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly latencyMs: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publicationId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly routeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly totalNodeCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly wasmProvenanceHash: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isActive to true on a WireCorridor, making it available for routing.
+     * Activates a wire corridor for production use, validating that all contained nodes and routes are in a consistent state.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateCorridor.Params,
@@ -156,33 +156,33 @@ export namespace activateCorridor {
 }
 
 /**
- * Sets isActive to true on a WireCorridor, making it available for routing.
+ * Activates a wire corridor for production use, validating that all contained nodes and routes are in a consistent state.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} bandwidthMbps
- * @param {ActionParam.PrimitiveType<"string">} corridorId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} corridorName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entryId]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
- * @param {ActionParam.PrimitiveType<"integer">} latencyMs
- * @param {ActionParam.PrimitiveType<"string">} [publicationId]
- * @param {ActionParam.PrimitiveType<"string">} [routeId]
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [totalNodeCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} wasmProvenanceHash
  */
 export interface activateCorridor extends ActionDefinition<activateCorridor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateCorridor';
-    description: 'Sets isActive to true on a WireCorridor, making it available for routing.';
-    displayName: 'Activate Corridor';
+    description: 'Activates a wire corridor for production use, validating that all contained nodes and routes are in a consistent state.';
+    displayName: 'Activate Wire Corridor';
     modifiedEntities: {
       WireCorridor: {
         created: true;

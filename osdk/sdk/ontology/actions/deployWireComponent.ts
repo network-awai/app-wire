@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployWireComponent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bundleSizeKb: {
-      displayName: 'BundleSizeKb';
+    artifactSizeBytes: {
+      displayName: 'ArtifactSizeBytes';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'integer';
     };
-    componentId: {
-      displayName: 'ComponentId';
+    buildVersion: {
+      displayName: 'BuildVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     componentName: {
@@ -47,6 +53,12 @@ export namespace deployWireComponent {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,22 +71,22 @@ export namespace deployWireComponent {
       nullable: false;
       type: 'string';
     };
-    isEnabled: {
-      displayName: 'IsEnabled';
+    isDeployed: {
+      displayName: 'IsDeployed';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    nodeId: {
-      displayName: 'NodeId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    runtimeTarget: {
-      displayName: 'RuntimeTarget';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +104,14 @@ export namespace deployWireComponent {
   };
 
   /**
-   * Enables a WireComponent and records the deployedAt timestamp.
+   * Deploys a wire component artifact to the target environment, recording deployment timestamp and artifact size.
    */
   export interface Params {
-    readonly bundleSizeKb: ActionParam.PrimitiveType<'double'>;
+    readonly artifactSizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly componentId: ActionParam.PrimitiveType<'string'>;
+    readonly buildVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly componentName: ActionParam.PrimitiveType<'string'>;
 
@@ -107,15 +121,17 @@ export namespace deployWireComponent {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDeployed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly nodeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runtimeTarget: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace deployWireComponent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enables a WireComponent and records the deployedAt timestamp.
+     * Deploys a wire component artifact to the target environment, recording deployment timestamp and artifact size.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployWireComponent.Params,
@@ -140,30 +156,32 @@ export namespace deployWireComponent {
 }
 
 /**
- * Enables a WireComponent and records the deployedAt timestamp.
+ * Deploys a wire component artifact to the target environment, recording deployment timestamp and artifact size.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} bundleSizeKb
- * @param {ActionParam.PrimitiveType<"string">} componentId
+ * @param {ActionParam.PrimitiveType<"integer">} [artifactSizeBytes]
+ * @param {ActionParam.PrimitiveType<"string">} buildVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} componentName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [deployedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnabled]
- * @param {ActionParam.PrimitiveType<"string">} [nodeId]
- * @param {ActionParam.PrimitiveType<"string">} runtimeTarget
+ * @param {ActionParam.PrimitiveType<"boolean">} isDeployed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deployWireComponent extends ActionDefinition<deployWireComponent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployWireComponent';
-    description: 'Enables a WireComponent and records the deployedAt timestamp.';
+    description: 'Deploys a wire component artifact to the target environment, recording deployment timestamp and artifact size.';
     displayName: 'Deploy Wire Component';
     modifiedEntities: {
       WireComponent: {

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,126 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-wire under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objWireCorridor = defineObject({
-  apiName: "WireCorridor",
-  displayName: "Wire Corridor",
-  pluralDisplayName: "Wire Corridors",
-  description: "A logical corridor representing a network path segment within the Wire Corridor topology.",
-  primaryKeyPropertyApiName: "corridorId",
-  titlePropertyApiName: "corridorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    corridorId: str(),
-    corridorName: str(),
-    bandwidthMbps: dbl(),
-    latencyMs: int(),
-    isActive: bool(),
-    lastModified: ts(),
-    routeId: str(),
-    publicationId: str(),
-    entryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objAiueoNode = defineObject({
   apiName: "AiueoNode",
   displayName: "AIUEO Node",
   pluralDisplayName: "AIUEO Nodes",
-  description: "A node in the AIUEOS network graph, representing a compute or routing endpoint.",
-  primaryKeyPropertyApiName: "nodeId",
-  titlePropertyApiName: "nodeId",
+  description: "A single node in the AIUEO graph representing a logical processing unit within the wire corridor topology.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    nodeId: str(),
-    nodeName: str(),
-    nodeType: str(),
-    capacityUnits: int(),
-    isOnline: bool(),
+    entityId: str(),
+    nodeLabel: str(),
+    nodeIndex: int(),
+    isActive: bool(),
     registeredAt: ts(),
-    corridorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWirePublication = defineObject({
-  apiName: "WirePublication",
-  displayName: "Wire Publication",
-  pluralDisplayName: "Wire Publications",
-  description: "A published artifact or manifest within the Wire Corridor publication pipeline.",
-  primaryKeyPropertyApiName: "publicationId",
-  titlePropertyApiName: "publicationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    publicationId: str(),
-    publicationTitle: str(),
-    artifactFormat: str(),
-    version: str(),
-    isPublished: bool(),
-    publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -160,20 +154,24 @@ export const objCorridorRoute = defineObject({
   apiName: "CorridorRoute",
   displayName: "Corridor Route",
   pluralDisplayName: "Corridor Routes",
-  description: "A defined route through one or more corridors connecting AIUEO nodes.",
-  primaryKeyPropertyApiName: "routeId",
-  titlePropertyApiName: "routeId",
+  description: "A directed path through the AIUEO node graph that defines the traversal order for wire corridor execution.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    routeId: str(),
+    entityId: str(),
     routeName: str(),
     hopCount: int(),
-    totalLatencyMs: int(),
-    isPrimary: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    latencyBudgetMs: dbl(),
+    isLocked: bool(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,22 +181,24 @@ export const objWireComponent = defineObject({
   apiName: "WireComponent",
   displayName: "Wire Component",
   pluralDisplayName: "Wire Components",
-  description: "A deployable software component within the Wire MCP component system.",
-  primaryKeyPropertyApiName: "componentId",
-  titlePropertyApiName: "componentId",
+  description: "A deployable unit of the wire-mcp-component application, encompassing ClojureScript and TypeScript artifacts.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    componentId: str(),
+    entityId: str(),
     componentName: str(),
-    runtimeTarget: str(),
-    bundleSizeKb: dbl(),
-    isEnabled: bool(),
+    buildVersion: str(),
+    isDeployed: bool(),
     deployedAt: ts(),
-    nodeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    artifactSizeBytes: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,21 +208,76 @@ export const objKotobaRegistryEntry = defineObject({
   apiName: "KotobaRegistryEntry",
   displayName: "Kotoba Registry Entry",
   pluralDisplayName: "Kotoba Registry Entrys",
-  description: "An entry in the Kotoba S-form registry mapping domain concepts to ontology types.",
-  primaryKeyPropertyApiName: "entryId",
-  titlePropertyApiName: "entryId",
+  description: "A validated entry in the Kotoba S-form registry, binding domain concepts to ontology definitions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entryId: str(),
+    entityId: str(),
     conceptName: str(),
-    mappedObjectType: str(),
-    registryVersion: str(),
-    isValid: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isValidated: bool(),
+    validatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objWireCorridor = defineObject({
+  apiName: "WireCorridor",
+  displayName: "Wire Corridor",
+  pluralDisplayName: "Wire Corridors",
+  description: "The top-level corridor artifact that aggregates AIUEO nodes, routes, and components into a deployable WASM pipeline.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    corridorName: str(),
+    wasmProvenanceHash: str(),
+    isActive: bool(),
+    activatedAt: ts(),
+    totalNodeCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objWirePublication = defineObject({
+  apiName: "WirePublication",
+  displayName: "Wire Publication",
+  pluralDisplayName: "Wire Publications",
+  description: "A publication record that tracks the release and distribution of a wire corridor artifact to downstream consumers.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    publicationTag: str(),
+    isPublished: bool(),
+    publishedAt: ts(),
+    downstreamCount: int(),
+    publicationDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -242,28 +297,28 @@ export const linkCorridorContainsNode = defineLink({
   toMany: {
     object: objAiueoNode,
     metadata: {
-      apiName: "corridors",
-      displayName: "corridors",
-      pluralDisplayName: "corridors",
+      apiName: "corridor",
+      displayName: "corridor",
+      pluralDisplayName: "corridor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "corridorId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRouteTraversesCorridor = defineLink({
-  apiName: "routeTraversesCorridor",
+export const linkRouteTraversesNode = defineLink({
+  apiName: "routeTraversesNode",
   one: {
     object: objCorridorRoute,
     metadata: {
-      apiName: "corridors",
-      displayName: "corridors",
-      pluralDisplayName: "corridors",
+      apiName: "nodes",
+      displayName: "nodes",
+      pluralDisplayName: "nodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWireCorridor,
+    object: objAiueoNode,
     metadata: {
       apiName: "routes",
       displayName: "routes",
@@ -271,13 +326,13 @@ export const linkRouteTraversesCorridor = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "routeId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkNodeHostsComponent = defineLink({
-  apiName: "nodeHostsComponent",
+export const linkCorridorDeploysComponent = defineLink({
+  apiName: "corridorDeploysComponent",
   one: {
-    object: objAiueoNode,
+    object: objWireCorridor,
     metadata: {
       apiName: "components",
       displayName: "components",
@@ -288,28 +343,19 @@ export const linkNodeHostsComponent = defineLink({
   toMany: {
     object: objWireComponent,
     metadata: {
-      apiName: "hostNodes",
-      displayName: "hostNodes",
-      pluralDisplayName: "hostNodes",
+      apiName: "corridor",
+      displayName: "corridor",
+      pluralDisplayName: "corridor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "nodeId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkPublicationBelongsToCorridor = defineLink({
-  apiName: "publicationBelongsToCorridor",
+export const linkComponentPublishesVia = defineLink({
+  apiName: "componentPublishesVia",
   one: {
-    object: objWirePublication,
-    metadata: {
-      apiName: "corridors",
-      displayName: "corridors",
-      pluralDisplayName: "corridors",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objWireCorridor,
+    object: objWireComponent,
     metadata: {
       apiName: "publications",
       displayName: "publications",
@@ -317,62 +363,98 @@ export const linkPublicationBelongsToCorridor = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "publicationId",
+  toMany: {
+    object: objWirePublication,
+    metadata: {
+      apiName: "component",
+      displayName: "component",
+      pluralDisplayName: "component",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegistryEntryMapsConcept = defineLink({
-  apiName: "registryEntryMapsConcept",
+export const linkRegistryEntryGovernsComponent = defineLink({
+  apiName: "registryEntryGovernsComponent",
   one: {
     object: objKotobaRegistryEntry,
     metadata: {
-      apiName: "corridors",
-      displayName: "corridors",
-      pluralDisplayName: "corridors",
+      apiName: "components",
+      displayName: "components",
+      pluralDisplayName: "components",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWireCorridor,
+    object: objWireComponent,
     metadata: {
-      apiName: "registryEntries",
-      displayName: "registryEntries",
-      pluralDisplayName: "registryEntries",
+      apiName: "registryEntry",
+      displayName: "registryEntry",
+      pluralDisplayName: "registryEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entryId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionActivateCorridor = defineCreateObjectAction({
-  objectType: objWireCorridor,
-  apiName: "activate-corridor",
-  displayName: "Activate Corridor",
-  description: "Sets isActive to true on a WireCorridor, making it available for routing.",
-  status: "active",
-  parameterConfiguration: {
-    corridorId: reqStr(),
-    corridorName: reqStr(),
-    bandwidthMbps: reqDbl(),
-    latencyMs: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "wireCorridorAiueoToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "wireCorridorAiueoGovernedRecords",
+      displayName: "wireCorridorAiueoGovernedRecords",
+      pluralDisplayName: "wireCorridorAiueoGovernedRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objAiueoNode,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "wireCorridorAiueoToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "wireCorridorAiueoDomainItems",
+      displayName: "wireCorridorAiueoDomainItems",
+      pluralDisplayName: "wireCorridorAiueoDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAiueoNode,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterAiueoNode = defineCreateObjectAction({
   objectType: objAiueoNode,
   apiName: "register-aiueo-node",
   displayName: "Register AIUEO Node",
-  description: "Registers a new AIUEO node in the network graph and sets isOnline to true.",
+  description: "Registers a new AIUEO node into the corridor graph, assigning its ordinal index and initial egress posture.",
   status: "active",
   parameterConfiguration: {
-    nodeId: reqStr(),
-    nodeName: reqStr(),
-    nodeType: reqStr(),
-    capacityUnits: reqInt(),
+    entityId: reqStr(),
+    nodeLabel: reqStr(),
+    nodeIndex: reqInt(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,17 +463,17 @@ export const actionRegisterAiueoNode = defineCreateObjectAction({
   },
 });
 
-export const actionPublishWireArtifact = defineCreateObjectAction({
-  objectType: objWirePublication,
-  apiName: "publish-wire-artifact",
-  displayName: "Publish Wire Artifact",
-  description: "Marks a WirePublication as published and records the publishedAt timestamp.",
+export const actionActivateCorridor = defineCreateObjectAction({
+  objectType: objWireCorridor,
+  apiName: "activate-corridor",
+  displayName: "Activate Wire Corridor",
+  description: "Activates a wire corridor for production use, validating that all contained nodes and routes are in a consistent state.",
   status: "active",
   parameterConfiguration: {
-    publicationId: reqStr(),
-    publicationTitle: reqStr(),
-    artifactFormat: reqStr(),
-    version: reqStr(),
+    entityId: reqStr(),
+    corridorName: reqStr(),
+    wasmProvenanceHash: reqStr(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -404,13 +486,32 @@ export const actionDeployWireComponent = defineCreateObjectAction({
   objectType: objWireComponent,
   apiName: "deploy-wire-component",
   displayName: "Deploy Wire Component",
-  description: "Enables a WireComponent and records the deployedAt timestamp.",
+  description: "Deploys a wire component artifact to the target environment, recording deployment timestamp and artifact size.",
   status: "active",
   parameterConfiguration: {
-    componentId: reqStr(),
+    entityId: reqStr(),
     componentName: reqStr(),
-    runtimeTarget: reqStr(),
-    bundleSizeKb: reqDbl(),
+    buildVersion: reqStr(),
+    isDeployed: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishWireArtifact = defineCreateObjectAction({
+  objectType: objWirePublication,
+  apiName: "publish-wire-artifact",
+  displayName: "Publish Wire Artifact",
+  description: "Creates a publication record for a wire component, distributing the artifact to downstream consumers.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    publicationTag: reqStr(),
+    isPublished: reqBool(),
+    publishedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -423,13 +524,13 @@ export const actionValidateKotobaEntry = defineCreateObjectAction({
   objectType: objKotobaRegistryEntry,
   apiName: "validate-kotoba-entry",
   displayName: "Validate Kotoba Entry",
-  description: "Runs validation on a KotobaRegistryEntry and updates the isValid flag.",
+  description: "Runs Kotoba S-form validation against a registry entry, computing the validation digest and setting execution mode.",
   status: "active",
   parameterConfiguration: {
-    entryId: reqStr(),
+    entityId: reqStr(),
     conceptName: reqStr(),
-    mappedObjectType: reqStr(),
-    registryVersion: reqStr(),
+    isValidated: reqBool(),
+    validatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

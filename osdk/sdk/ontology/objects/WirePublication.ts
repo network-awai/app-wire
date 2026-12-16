@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WireCorridor } from './WireCorridor.js';
+import type { WireComponent } from './WireComponent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,33 @@ import type {
 
 export namespace WirePublication {
   export type PropertyKeys =
-    | 'artifactFormat'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'downstreamCount'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
-    | 'publicationId'
-    | 'publicationTitle'
+    | 'ontologyVerificationState'
+    | 'publicationDigest'
+    | 'publicationTag'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
-    readonly corridors: WireCorridor.ObjectSet;
+    readonly component: $SingleLinkAccessor<WireComponent>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactFormat'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactFormat: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +53,21 @@ export namespace WirePublication {
     /**
      *   property status: active
      *
+     *   display name: 'DownstreamCount'
+     */
+    readonly downstreamCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,21 +89,33 @@ export namespace WirePublication {
     /**
      *   property status: active
      *
-     *   display name: 'PublicationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationTitle'
+     *   display name: 'PublicationDigest'
      */
-    readonly publicationTitle: $PropType['string'] | undefined;
+    readonly publicationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationTag'
+     */
+    readonly publicationTag: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +128,6 @@ export namespace WirePublication {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +149,16 @@ export interface WirePublication extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WirePublication';
-  primaryKeyApiName: 'publicationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WirePublication.ObjectSet;
     props: WirePublication.Props;
     linksType: WirePublication.Links;
     strictProps: WirePublication.StrictProps;
-    requiredProps: 'publicationId';
+    requiredProps: 'entityId';
     apiName: 'WirePublication';
-    description: 'A published artifact or manifest within the Wire Corridor publication pipeline.';
+    description: 'A publication record that tracks the release and distribution of a wire corridor artifact to downstream consumers.';
     displayName: 'Wire Publication';
     icon: {
       type: 'blueprint';
@@ -146,24 +167,24 @@ export interface WirePublication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      corridors: $ObjectMetadata.Link<WireCorridor, true>;
+      component: $ObjectMetadata.Link<WireComponent, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'publicationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactFormat'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +194,21 @@ export interface WirePublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DownstreamCount'
+       */
+      downstreamCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +230,33 @@ export interface WirePublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublicationId'
+       *   display name: 'OntologyVerificationState'
        */
-      publicationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationTitle'
+       *   display name: 'PublicationDigest'
        */
-      publicationTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationTag'
+       */
+      publicationTag: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,16 +269,10 @@ export interface WirePublication extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.WirePublication';
     status: 'ACTIVE';
-    titleProperty: 'publicationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const WirePublication = {
   type: 'object',
   apiName: 'WirePublication',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'publicationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WirePublication',

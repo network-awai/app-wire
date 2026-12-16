@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology network.awai.wirecorridor.ontology
+(ontology network.awai.wirecorridoraiueo.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-wire")
-  (:iri-base "https://itonami.cloud/ns/wire-corridor#")
+  (:iri-base "https://itonami.cloud/ns/wire-corridor-aiueo#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :wire-corridor/WireCorridor
+  (class :wire-corridor-aiueo/AiueoNode
     (:extends [:kotoba/Resource])
-    (:implements [:wire-corridor/DomainGovernedArtifact])
-    (:primary-key :wire-corridor/corridorId)
-    (:required [:wire-corridor/corridorId :wire-corridor/corridorName :wire-corridor/bandwidthMbps :wire-corridor/latencyMs :wire-corridor/isActive :wire-corridor/lastModified :wire-corridor/routeId :wire-corridor/publicationId :wire-corridor/entryId])
-    (:invariant "A CorridorPath must connect at least two AiueoNodes and traverse exactly one WireCorridor.")
-    (:meaning "Represents the logical path through the Wire Corridor network topology."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wire-corridor-aiueo/entityId)
+    (:required [:wire-corridor-aiueo/entityId :wire-corridor-aiueo/nodeLabel :wire-corridor-aiueo/nodeIndex :wire-corridor-aiueo/isActive :wire-corridor-aiueo/registeredAt])
+    (:invariant "Every AiueoNode must have a unique entityId and a non-null nodeLabel; egressPermitted defaults to false until explicitly granted via ADR-260")
+    (:meaning "Atomic processing unit in the corridor graph"))
 
-  (class :wire-corridor/AiueoNode
+  (class :wire-corridor-aiueo/CorridorRoute
     (:extends [:kotoba/Resource])
-    (:implements [:wire-corridor/DomainGovernedArtifact])
-    (:primary-key :wire-corridor/nodeId)
-    (:required [:wire-corridor/nodeId :wire-corridor/nodeName :wire-corridor/nodeType :wire-corridor/capacityUnits :wire-corridor/isOnline :wire-corridor/registeredAt :wire-corridor/corridorId])
-    (:invariant "An AiueoGraphEdge must have a unique source and destination node pair with no self-loops.")
-    (:meaning "Models the directed edge between two AIUEO nodes in the network graph."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wire-corridor-aiueo/entityId)
+    (:required [:wire-corridor-aiueo/entityId :wire-corridor-aiueo/routeName :wire-corridor-aiueo/hopCount :wire-corridor-aiueo/latencyBudgetMs :wire-corridor-aiueo/isLocked :wire-corridor-aiueo/lastModifiedAt])
+    (:invariant "A CorridorRoute must reference at least one AiueoNode; hopCount must equal the cardinality of the routeTraversesNode link.")
+    (:meaning "Directed traversal path through the AIUEO node graph"))
 
-  (class :wire-corridor/WirePublication
+  (class :wire-corridor-aiueo/WireComponent
     (:extends [:kotoba/Resource])
-    (:implements [:wire-corridor/DomainGovernedArtifact])
-    (:primary-key :wire-corridor/publicationId)
-    (:required [:wire-corridor/publicationId :wire-corridor/publicationTitle :wire-corridor/artifactFormat :wire-corridor/version :wire-corridor/isPublished :wire-corridor/publishedAt])
-    (:invariant "A PublicationManifest must include artifactFormat, version, and a valid publishedAt timestamp.")
-    (:meaning "Encapsulates the metadata and provenance of a published Wire artifact."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wire-corridor-aiueo/entityId)
+    (:required [:wire-corridor-aiueo/entityId :wire-corridor-aiueo/componentName :wire-corridor-aiueo/buildVersion :wire-corridor-aiueo/isDeployed :wire-corridor-aiueo/deployedAt :wire-corridor-aiueo/artifactSizeBytes])
+    (:invariant "A WireComponent cannot be marked isDeployed=true unless it has a non-null deployedAt timestamp and artifactSizeBytes > 0.")
+    (:meaning "Deployable artifact unit in the wire-mcp-component pipeline"))
 
-  (class :wire-corridor/CorridorRoute
+  (class :wire-corridor-aiueo/KotobaRegistryEntry
     (:extends [:kotoba/Resource])
-    (:implements [:wire-corridor/DomainGovernedArtifact])
-    (:primary-key :wire-corridor/routeId)
-    (:required [:wire-corridor/routeId :wire-corridor/routeName :wire-corridor/hopCount :wire-corridor/totalLatencyMs :wire-corridor/isPrimary])
-    (:invariant "A RouteTopology must be acyclic and contain at least one primary CorridorRoute.")
-    (:meaning "Defines the structural arrangement of corridors and nodes forming a route."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wire-corridor-aiueo/entityId)
+    (:required [:wire-corridor-aiueo/entityId :wire-corridor-aiueo/conceptName :wire-corridor-aiueo/isValidated :wire-corridor-aiueo/validatedAt])
+    (:invariant "A KotobaRegistryEntry must have a non-null validationDigest before isValidated can be set to true; executionMode must be one of VALIDATE_ONL")
+    (:meaning "Governed concept binding between Kotoba S-form and the Palantir ontology"))
 
-  (class :wire-corridor/WireComponent
+  (class :wire-corridor-aiueo/WireCorridor
     (:extends [:kotoba/Resource])
-    (:implements [:wire-corridor/DomainGovernedArtifact])
-    (:primary-key :wire-corridor/componentId)
-    (:required [:wire-corridor/componentId :wire-corridor/componentName :wire-corridor/runtimeTarget :wire-corridor/bundleSizeKb :wire-corridor/isEnabled :wire-corridor/deployedAt :wire-corridor/nodeId])
-    (:invariant "A ComponentLifecycle must transition through registered, enabled, and deployed states in order.")
-    (:meaning "Tracks the state transitions of a WireComponent from registration to deployment."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wire-corridor-aiueo/entityId)
+    (:required [:wire-corridor-aiueo/entityId :wire-corridor-aiueo/corridorName :wire-corridor-aiueo/wasmProvenanceHash :wire-corridor-aiueo/isActive :wire-corridor-aiueo/activatedAt :wire-corridor-aiueo/totalNodeCount])
+    (:invariant "A WireCorridor must contain at least one AiueoNode via corridorContainsNode; totalNodeCount must equal the cardinality of that link.")
+    (:meaning "Top-level aggregation of nodes, routes, and components"))
 
-  (class :wire-corridor/KotobaRegistryEntry
+  (class :wire-corridor-aiueo/WirePublication
     (:extends [:kotoba/Resource])
-    (:implements [:wire-corridor/DomainGovernedArtifact])
-    (:primary-key :wire-corridor/entryId)
-    (:required [:wire-corridor/entryId :wire-corridor/conceptName :wire-corridor/mappedObjectType :wire-corridor/registryVersion :wire-corridor/isValid :wire-corridor/registeredAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An entry in the Kotoba S-form registry mapping domain concepts to ontology types."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wire-corridor-aiueo/entityId)
+    (:required [:wire-corridor-aiueo/entityId :wire-corridor-aiueo/publicationTag :wire-corridor-aiueo/isPublished :wire-corridor-aiueo/publishedAt :wire-corridor-aiueo/downstreamCount :wire-corridor-aiueo/publicationDigest])
+    (:invariant "A WirePublication must have a non-null publicationTag and a non-null publishedAt when isPublished is true; downstreamCount must be >= 0.")
+    (:meaning "Release and distribution record for corridor artifacts"))
 
-  (relation :wire-corridor/corridorContainsNode
-    (:from :wire-corridor/WireCorridor)
-    (:to :wire-corridor/AiueoNode)
-    (:foreign-key :wire-corridor/corridorId))
+  (relation :wire-corridor-aiueo/corridorContainsNode
+    (:from :wire-corridor-aiueo/WireCorridor)
+    (:to :wire-corridor-aiueo/AiueoNode)
+    (:foreign-key :wire-corridor-aiueo/entityId))
 
-  (relation :wire-corridor/routeTraversesCorridor
-    (:from :wire-corridor/CorridorRoute)
-    (:to :wire-corridor/WireCorridor)
-    (:foreign-key :wire-corridor/routeId))
+  (relation :wire-corridor-aiueo/routeTraversesNode
+    (:from :wire-corridor-aiueo/CorridorRoute)
+    (:to :wire-corridor-aiueo/AiueoNode)
+    (:foreign-key :wire-corridor-aiueo/entityId))
 
-  (relation :wire-corridor/nodeHostsComponent
-    (:from :wire-corridor/AiueoNode)
-    (:to :wire-corridor/WireComponent)
-    (:foreign-key :wire-corridor/nodeId))
+  (relation :wire-corridor-aiueo/corridorDeploysComponent
+    (:from :wire-corridor-aiueo/WireCorridor)
+    (:to :wire-corridor-aiueo/WireComponent)
+    (:foreign-key :wire-corridor-aiueo/entityId))
 
-  (relation :wire-corridor/publicationBelongsToCorridor
-    (:from :wire-corridor/WirePublication)
-    (:to :wire-corridor/WireCorridor)
-    (:foreign-key :wire-corridor/publicationId))
+  (relation :wire-corridor-aiueo/componentPublishesVia
+    (:from :wire-corridor-aiueo/WireComponent)
+    (:to :wire-corridor-aiueo/WirePublication)
+    (:foreign-key :wire-corridor-aiueo/entityId))
 
-  (relation :wire-corridor/registryEntryMapsConcept
-    (:from :wire-corridor/KotobaRegistryEntry)
-    (:to :wire-corridor/WireCorridor)
-    (:foreign-key :wire-corridor/entryId))
+  (relation :wire-corridor-aiueo/registryEntryGovernsComponent
+    (:from :wire-corridor-aiueo/KotobaRegistryEntry)
+    (:to :wire-corridor-aiueo/WireComponent)
+    (:foreign-key :wire-corridor-aiueo/entityId))
 
-  (action :wire-corridor/activate-corridor
-    (:target :wire-corridor/WireCorridor)
+  (cross-relation :wire-corridor-aiueo/wireCorridorAiueoToRepositoryAnchor
+    (:from :wire-corridor-aiueo/AiueoNode)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :wire-corridor-aiueo/repositoryAnchorId))
+
+  (cross-relation :wire-corridor-aiueo/wireCorridorAiueoToCanonicalParent
+    (:from :wire-corridor-aiueo/AiueoNode)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :wire-corridor-aiueo/canonicalTargetId))
+
+  (action :wire-corridor-aiueo/register-aiueo-node
+    (:target :wire-corridor-aiueo/AiueoNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isActive to true on a WireCorridor, making it available for routing."))
+    (:meaning "Registers a new AIUEO node into the corridor graph, assigning its ordinal index and initial egress posture."))
 
-  (action :wire-corridor/register-aiueo-node
-    (:target :wire-corridor/AiueoNode)
+  (action :wire-corridor-aiueo/activate-corridor
+    (:target :wire-corridor-aiueo/WireCorridor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new AIUEO node in the network graph and sets isOnline to true."))
+    (:meaning "Activates a wire corridor for production use, validating that all contained nodes and routes are in a consistent state."))
 
-  (action :wire-corridor/publish-wire-artifact
-    (:target :wire-corridor/WirePublication)
+  (action :wire-corridor-aiueo/deploy-wire-component
+    (:target :wire-corridor-aiueo/WireComponent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a WirePublication as published and records the publishedAt timestamp."))
+    (:meaning "Deploys a wire component artifact to the target environment, recording deployment timestamp and artifact size."))
 
-  (action :wire-corridor/deploy-wire-component
-    (:target :wire-corridor/WireComponent)
+  (action :wire-corridor-aiueo/publish-wire-artifact
+    (:target :wire-corridor-aiueo/WirePublication)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Enables a WireComponent and records the deployedAt timestamp."))
+    (:meaning "Creates a publication record for a wire component, distributing the artifact to downstream consumers."))
 
-  (action :wire-corridor/validate-kotoba-entry
-    (:target :wire-corridor/KotobaRegistryEntry)
+  (action :wire-corridor-aiueo/validate-kotoba-entry
+    (:target :wire-corridor-aiueo/KotobaRegistryEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs validation on a KotobaRegistryEntry and updates the isValid flag."))
+    (:meaning "Runs Kotoba S-form validation against a registry entry, computing the validation digest and setting execution mode."))
 
 )

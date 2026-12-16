@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WireCorridor } from './WireCorridor.js';
+import type { AiueoNode } from './AiueoNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,33 @@ import type {
 
 export namespace CorridorRoute {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'hopCount'
-    | 'isPrimary'
-    | 'routeId'
+    | 'isLocked'
+    | 'lastModifiedAt'
+    | 'latencyBudgetMs'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'routeName'
-    | 'totalLatencyMs'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly corridors: WireCorridor.ObjectSet;
+    readonly nodes: AiueoNode.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,6 +56,12 @@ export namespace CorridorRoute {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,27 +83,39 @@ export namespace CorridorRoute {
     /**
      *   property status: active
      *
-     *   display name: 'IsPrimary'
+     *   display name: 'IsLocked'
      */
-    readonly isPrimary: $PropType['boolean'] | undefined;
+    readonly isLocked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'LastModifiedAt'
      */
-    readonly routeId: $PropType['string'];
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LatencyBudgetMs'
+     */
+    readonly latencyBudgetMs: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RouteName'
      */
     readonly routeName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalLatencyMs'
-     */
-    readonly totalLatencyMs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +149,16 @@ export interface CorridorRoute extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CorridorRoute';
-  primaryKeyApiName: 'routeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CorridorRoute.ObjectSet;
     props: CorridorRoute.Props;
     linksType: CorridorRoute.Links;
     strictProps: CorridorRoute.StrictProps;
-    requiredProps: 'routeId';
+    requiredProps: 'entityId';
     apiName: 'CorridorRoute';
-    description: 'A defined route through one or more corridors connecting AIUEO nodes.';
+    description: 'A directed path through the AIUEO node graph that defines the traversal order for wire corridor execution.';
     displayName: 'Corridor Route';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface CorridorRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      corridors: $ObjectMetadata.Link<WireCorridor, true>;
+      nodes: $ObjectMetadata.Link<AiueoNode, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'routeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,6 +197,12 @@ export interface CorridorRoute extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +224,39 @@ export interface CorridorRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPrimary'
+       *   display name: 'IsLocked'
        */
-      isPrimary: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'LastModifiedAt'
        */
-      routeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LatencyBudgetMs'
+       */
+      latencyBudgetMs: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RouteName'
        */
       routeName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalLatencyMs'
-       */
-      totalLatencyMs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface CorridorRoute extends $ObjectTypeDefinition {
     };
     rid: 'ri.CorridorRoute';
     status: 'ACTIVE';
-    titleProperty: 'routeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const CorridorRoute = {
   type: 'object',
   apiName: 'CorridorRoute',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'routeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CorridorRoute',

@@ -2,9 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AiueoNode } from './AiueoNode.js';
-import type { CorridorRoute } from './CorridorRoute.js';
-import type { WirePublication } from './WirePublication.js';
-import type { KotobaRegistryEntry } from './KotobaRegistryEntry.js';
+import type { WireComponent } from './WireComponent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,42 +18,40 @@ import type {
 
 export namespace WireCorridor {
   export type PropertyKeys =
-    | 'bandwidthMbps'
-    | 'corridorId'
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'corridorName'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entryId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastModified'
-    | 'latencyMs'
-    | 'publicationId'
-    | 'routeId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'totalNodeCount'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wasmProvenanceHash';
 
   export interface Links {
+    readonly components: WireComponent.ObjectSet;
     readonly nodes: AiueoNode.ObjectSet;
-    readonly publications: $SingleLinkAccessor<WirePublication>;
-    readonly registryEntries: $SingleLinkAccessor<KotobaRegistryEntry>;
-    readonly routes: $SingleLinkAccessor<CorridorRoute>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BandwidthMbps'
+     *   display name: 'ActivatedAt'
      */
-    readonly bandwidthMbps: $PropType['double'] | undefined;
+    readonly activatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CorridorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly corridorId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +73,9 @@ export namespace WireCorridor {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EntityId'
      */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -101,27 +97,21 @@ export namespace WireCorridor {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LatencyMs'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly latencyMs: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationId'
+     *   display name: 'TotalNodeCount'
      */
-    readonly publicationId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RouteId'
-     */
-    readonly routeId: $PropType['string'] | undefined;
+    readonly totalNodeCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -134,6 +124,12 @@ export namespace WireCorridor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WasmProvenanceHash'
+     */
+    readonly wasmProvenanceHash: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -155,16 +151,16 @@ export interface WireCorridor extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WireCorridor';
-  primaryKeyApiName: 'corridorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WireCorridor.ObjectSet;
     props: WireCorridor.Props;
     linksType: WireCorridor.Links;
     strictProps: WireCorridor.StrictProps;
-    requiredProps: 'corridorId';
+    requiredProps: 'entityId';
     apiName: 'WireCorridor';
-    description: 'A logical corridor representing a network path segment within the Wire Corridor topology.';
+    description: 'The top-level corridor artifact that aggregates AIUEO nodes, routes, and components into a deployable WASM pipeline.';
     displayName: 'Wire Corridor';
     icon: {
       type: 'blueprint';
@@ -173,33 +169,31 @@ export interface WireCorridor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      components: $ObjectMetadata.Link<WireComponent, true>;
       nodes: $ObjectMetadata.Link<AiueoNode, true>;
-      publications: $ObjectMetadata.Link<WirePublication, false>;
-      registryEntries: $ObjectMetadata.Link<KotobaRegistryEntry, false>;
-      routes: $ObjectMetadata.Link<CorridorRoute, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'corridorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BandwidthMbps'
+       *   display name: 'ActivatedAt'
        */
-      bandwidthMbps: $PropertyDef<'double', 'nullable', 'single'>;
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CorridorId'
+       *   display name: 'CanonicalTargetId'
        */
-      corridorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +215,9 @@ export interface WireCorridor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EntityId'
        */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -245,27 +239,21 @@ export interface WireCorridor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LatencyMs'
+       *   display name: 'RepositoryAnchorId'
        */
-      latencyMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationId'
+       *   display name: 'TotalNodeCount'
        */
-      publicationId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RouteId'
-       */
-      routeId: $PropertyDef<'string', 'nullable', 'single'>;
+      totalNodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -278,10 +266,16 @@ export interface WireCorridor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WasmProvenanceHash'
+       */
+      wasmProvenanceHash: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.WireCorridor';
     status: 'ACTIVE';
-    titleProperty: 'corridorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -291,7 +285,7 @@ export const WireCorridor = {
   type: 'object',
   apiName: 'WireCorridor',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'corridorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WireCorridor',

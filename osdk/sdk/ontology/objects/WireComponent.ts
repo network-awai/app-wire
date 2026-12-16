@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AiueoNode } from './AiueoNode.js';
+import type { WireCorridor } from './WireCorridor.js';
+import type { WirePublication } from './WirePublication.js';
+import type { KotobaRegistryEntry } from './KotobaRegistryEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +19,47 @@ import type {
 
 export namespace WireComponent {
   export type PropertyKeys =
-    | 'bundleSizeKb'
-    | 'componentId'
+    | 'artifactSizeBytes'
+    | 'buildVersion'
+    | 'canonicalTargetId'
     | 'componentName'
     | 'createdAt'
     | 'deployedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnabled'
-    | 'nodeId'
-    | 'runtimeTarget'
+    | 'isDeployed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostNodes: $SingleLinkAccessor<AiueoNode>;
+    readonly corridor: $SingleLinkAccessor<WireCorridor>;
+    readonly publications: WirePublication.ObjectSet;
+    readonly registryEntry: $SingleLinkAccessor<KotobaRegistryEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BundleSizeKb'
+     *   display name: 'ArtifactSizeBytes'
      */
-    readonly bundleSizeKb: $PropType['double'] | undefined;
+    readonly artifactSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComponentId'
+     *   display name: 'BuildVersion'
      */
-    readonly componentId: $PropType['string'];
+    readonly buildVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,6 +87,12 @@ export namespace WireComponent {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -87,21 +105,21 @@ export namespace WireComponent {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnabled'
+     *   display name: 'IsDeployed'
      */
-    readonly isEnabled: $PropType['boolean'] | undefined;
+    readonly isDeployed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nodeId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuntimeTarget'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runtimeTarget: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +153,16 @@ export interface WireComponent extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WireComponent';
-  primaryKeyApiName: 'componentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WireComponent.ObjectSet;
     props: WireComponent.Props;
     linksType: WireComponent.Links;
     strictProps: WireComponent.StrictProps;
-    requiredProps: 'componentId';
+    requiredProps: 'entityId';
     apiName: 'WireComponent';
-    description: 'A deployable software component within the Wire MCP component system.';
+    description: 'A deployable unit of the wire-mcp-component application, encompassing ClojureScript and TypeScript artifacts.';
     displayName: 'Wire Component';
     icon: {
       type: 'blueprint';
@@ -153,30 +171,38 @@ export interface WireComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostNodes: $ObjectMetadata.Link<AiueoNode, false>;
+      corridor: $ObjectMetadata.Link<WireCorridor, false>;
+      publications: $ObjectMetadata.Link<WirePublication, true>;
+      registryEntry: $ObjectMetadata.Link<KotobaRegistryEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'componentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BundleSizeKb'
+       *   display name: 'ArtifactSizeBytes'
        */
-      bundleSizeKb: $PropertyDef<'double', 'nullable', 'single'>;
+      artifactSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComponentId'
+       *   display name: 'BuildVersion'
        */
-      componentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      buildVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,6 +230,12 @@ export interface WireComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,21 +248,21 @@ export interface WireComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnabled'
+       *   display name: 'IsDeployed'
        */
-      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeId'
+       *   display name: 'OntologyVerificationState'
        */
-      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuntimeTarget'
+       *   display name: 'RepositoryAnchorId'
        */
-      runtimeTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +278,7 @@ export interface WireComponent extends $ObjectTypeDefinition {
     };
     rid: 'ri.WireComponent';
     status: 'ACTIVE';
-    titleProperty: 'componentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +288,7 @@ export const WireComponent = {
   type: 'object',
   apiName: 'WireComponent',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'componentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WireComponent',
