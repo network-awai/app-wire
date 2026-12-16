@@ -2,8 +2,8 @@
   "actionTypes": {
     "activate-corridor": {
       "apiName": "activate-corridor",
-      "description": "Sets isActive to true on a WireCorridor, making it available for routing.",
-      "displayName": "Activate Corridor",
+      "description": "Activates a wire corridor for production use, validating that all contained nodes and routes are in a consistent state.",
+      "displayName": "Activate Wire Corridor",
       "operations": [
         {
           "objectTypeApiName": "WireCorridor",
@@ -11,22 +11,22 @@
         }
       ],
       "parameters": {
-        "bandwidthMbps": {
+        "activatedAt": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "BandwidthMbps",
-          "required": true,
+          "displayName": "ActivatedAt",
+          "required": false,
           "typeClasses": []
         },
-        "corridorId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CorridorId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "corridorName": {
@@ -56,13 +56,13 @@
           "required": true,
           "typeClasses": []
         },
-        "entryId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntryId",
-          "required": false,
+          "displayName": "EntityId",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -133,42 +133,33 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "lastModified": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastModified",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "latencyMs": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalNodeCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "LatencyMs",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationId",
-          "required": false,
-          "typeClasses": []
-        },
-        "routeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RouteId",
+          "displayName": "TotalNodeCount",
           "required": false,
           "typeClasses": []
         },
@@ -189,6 +180,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "wasmProvenanceHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WasmProvenanceHash",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.activate-corridor",
@@ -196,7 +196,7 @@
     },
     "deploy-wire-component": {
       "apiName": "deploy-wire-component",
-      "description": "Enables a WireComponent and records the deployedAt timestamp.",
+      "description": "Deploys a wire component artifact to the target environment, recording deployment timestamp and artifact size.",
       "displayName": "Deploy Wire Component",
       "operations": [
         {
@@ -205,22 +205,31 @@
         }
       ],
       "parameters": {
-        "bundleSizeKb": {
+        "artifactSizeBytes": {
           "dataType": {
-            "type": "double"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "BundleSizeKb",
-          "required": true,
+          "displayName": "ArtifactSizeBytes",
+          "required": false,
           "typeClasses": []
         },
-        "componentId": {
+        "buildVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComponentId",
+          "displayName": "BuildVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "componentName": {
@@ -256,6 +265,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -321,31 +339,31 @@
             }
           }
         },
-        "isEnabled": {
+        "isDeployed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEnabled",
-          "required": false,
-          "typeClasses": []
-        },
-        "nodeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeId",
-          "required": false,
-          "typeClasses": []
-        },
-        "runtimeTarget": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuntimeTarget",
+          "displayName": "IsDeployed",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -372,7 +390,7 @@
     },
     "publish-wire-artifact": {
       "apiName": "publish-wire-artifact",
-      "description": "Marks a WirePublication as published and records the publishedAt timestamp.",
+      "description": "Creates a publication record for a wire component, distributing the artifact to downstream consumers.",
       "displayName": "Publish Wire Artifact",
       "operations": [
         {
@@ -381,13 +399,13 @@
         }
       ],
       "parameters": {
-        "artifactFormat": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactFormat",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -399,12 +417,30 @@
           "required": true,
           "typeClasses": []
         },
+        "downstreamCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DownstreamCount",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -476,24 +512,33 @@
           },
           "description": "",
           "displayName": "IsPublished",
-          "required": false,
-          "typeClasses": []
-        },
-        "publicationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationId",
           "required": true,
           "typeClasses": []
         },
-        "publicationTitle": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationTitle",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationTag": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationTag",
           "required": true,
           "typeClasses": []
         },
@@ -503,6 +548,15 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -523,15 +577,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "version": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Version",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-wire-artifact",
@@ -539,7 +584,7 @@
     },
     "register-aiueo-node": {
       "apiName": "register-aiueo-node",
-      "description": "Registers a new AIUEO node in the network graph and sets isOnline to true.",
+      "description": "Registers a new AIUEO node into the corridor graph, assigning its ordinal index and initial egress posture.",
       "displayName": "Register AIUEO Node",
       "operations": [
         {
@@ -548,21 +593,12 @@
         }
       ],
       "parameters": {
-        "capacityUnits": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CapacityUnits",
-          "required": true,
-          "typeClasses": []
-        },
-        "corridorId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CorridorId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -581,6 +617,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -646,40 +691,40 @@
             }
           }
         },
-        "isOnline": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOnline",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "nodeIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "NodeIndex",
+          "required": true,
+          "typeClasses": []
+        },
+        "nodeLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NodeLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
-          "typeClasses": []
-        },
-        "nodeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "nodeName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeName",
-          "required": true,
-          "typeClasses": []
-        },
-        "nodeType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeType",
-          "required": true,
           "typeClasses": []
         },
         "registeredAt": {
@@ -688,6 +733,15 @@
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -715,7 +769,7 @@
     },
     "validate-kotoba-entry": {
       "apiName": "validate-kotoba-entry",
-      "description": "Runs validation on a KotobaRegistryEntry and updates the isValid flag.",
+      "description": "Runs Kotoba S-form validation against a registry entry, computing the validation digest and setting execution mode.",
       "displayName": "Validate Kotoba Entry",
       "operations": [
         {
@@ -724,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "conceptName": {
           "dataType": {
             "type": "string"
@@ -751,12 +814,12 @@
           "required": true,
           "typeClasses": []
         },
-        "entryId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntryId",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -822,40 +885,31 @@
             }
           }
         },
-        "isValid": {
+        "isValidated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsValid",
-          "required": false,
+          "displayName": "IsValidated",
+          "required": true,
           "typeClasses": []
         },
-        "mappedObjectType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MappedObjectType",
-          "required": true,
-          "typeClasses": []
-        },
-        "registeredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegisteredAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "registryVersion": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegistryVersion",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -865,6 +919,15 @@
           "description": "",
           "displayName": "UpdatedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "validatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ValidatedAt",
+          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -883,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-wire under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AiueoNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1002,20 +1057,39 @@
       },
       "linkTypes": [
         {
-          "apiName": "corridors",
+          "apiName": "corridor",
           "cardinality": "ONE",
-          "displayName": "corridors",
-          "foreignKeyPropertyApiName": "corridorId",
+          "displayName": "corridor",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.WireCorridor.corridor-contains-node.AiueoNode",
           "objectTypeApiName": "WireCorridor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "components",
-          "cardinality": "MANY",
-          "displayName": "components",
-          "linkTypeRid": "ri.AiueoNode.node-hosts-component.WireComponent",
-          "objectTypeApiName": "WireComponent",
+          "apiName": "routes",
+          "cardinality": "ONE",
+          "displayName": "routes",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CorridorRoute.route-traverses-node.AiueoNode",
+          "objectTypeApiName": "CorridorRoute",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.wire-corridor-aiueo-to-repository-anchor.AiueoNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.wire-corridor-aiueo-to-canonical-parent.AiueoNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1023,7 +1097,7 @@
         "aliases": [],
         "apiName": "AiueoNode",
         "datasources": [],
-        "description": "A node in the AIUEOS network graph, representing a compute or routing endpoint.",
+        "description": "A single node in the AIUEO graph representing a logical processing unit within the wire corridor topology.",
         "displayName": "AIUEO Node",
         "icon": {
           "color": "#2D72D2",
@@ -1031,26 +1105,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "nodeId",
+        "primaryKey": "entityId",
         "properties": {
-          "capacityUnits": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "CapacityUnits",
-            "rid": "ri.AiueoNode.capacityUnits",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "corridorId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CorridorId",
-            "rid": "ri.AiueoNode.corridorId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AiueoNode.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1081,6 +1143,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.AiueoNode.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1105,48 +1179,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOnline": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOnline",
-            "rid": "ri.AiueoNode.isOnline",
+            "displayName": "IsActive",
+            "rid": "ri.AiueoNode.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeId": {
+          "nodeIndex": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "NodeId",
-            "rid": "ri.AiueoNode.nodeId",
+            "displayName": "NodeIndex",
+            "rid": "ri.AiueoNode.nodeIndex",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeName": {
+          "nodeLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeName",
-            "rid": "ri.AiueoNode.nodeName",
+            "displayName": "NodeLabel",
+            "rid": "ri.AiueoNode.nodeLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeType",
-            "rid": "ri.AiueoNode.nodeType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AiueoNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1159,6 +1233,18 @@
             },
             "displayName": "RegisteredAt",
             "rid": "ri.AiueoNode.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AiueoNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1192,14 +1278,14 @@
         },
         "rid": "ri.AiueoNode",
         "status": "ACTIVE",
-        "titleProperty": "nodeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CorridorRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1208,11 +1294,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "corridors",
+          "apiName": "nodes",
           "cardinality": "MANY",
-          "displayName": "corridors",
-          "linkTypeRid": "ri.CorridorRoute.route-traverses-corridor.WireCorridor",
-          "objectTypeApiName": "WireCorridor",
+          "displayName": "nodes",
+          "linkTypeRid": "ri.CorridorRoute.route-traverses-node.AiueoNode",
+          "objectTypeApiName": "AiueoNode",
           "status": "ACTIVE"
         }
       ],
@@ -1220,7 +1306,7 @@
         "aliases": [],
         "apiName": "CorridorRoute",
         "datasources": [],
-        "description": "A defined route through one or more corridors connecting AIUEO nodes.",
+        "description": "A directed path through the AIUEO node graph that defines the traversal order for wire corridor execution.",
         "displayName": "Corridor Route",
         "icon": {
           "color": "#2D72D2",
@@ -1228,8 +1314,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "routeId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CorridorRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1248,6 +1346,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CorridorRoute.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CorridorRoute.entityId",
             "status": {
               "type": "active"
             },
@@ -1290,24 +1400,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPrimary": {
+          "isLocked": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPrimary",
-            "rid": "ri.CorridorRoute.isPrimary",
+            "displayName": "IsLocked",
+            "rid": "ri.CorridorRoute.isLocked",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeId": {
+          "lastModifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedAt",
+            "rid": "ri.CorridorRoute.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "latencyBudgetMs": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LatencyBudgetMs",
+            "rid": "ri.CorridorRoute.latencyBudgetMs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteId",
-            "rid": "ri.CorridorRoute.routeId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CorridorRoute.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CorridorRoute.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1320,18 +1466,6 @@
             },
             "displayName": "RouteName",
             "rid": "ri.CorridorRoute.routeName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalLatencyMs": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TotalLatencyMs",
-            "rid": "ri.CorridorRoute.totalLatencyMs",
             "status": {
               "type": "active"
             },
@@ -1365,14 +1499,14 @@
         },
         "rid": "ri.CorridorRoute",
         "status": "ACTIVE",
-        "titleProperty": "routeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KotobaRegistryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1381,11 +1515,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "corridors",
+          "apiName": "components",
           "cardinality": "MANY",
-          "displayName": "corridors",
-          "linkTypeRid": "ri.KotobaRegistryEntry.registry-entry-maps-concept.WireCorridor",
-          "objectTypeApiName": "WireCorridor",
+          "displayName": "components",
+          "linkTypeRid": "ri.KotobaRegistryEntry.registry-entry-governs-component.WireComponent",
+          "objectTypeApiName": "WireComponent",
           "status": "ACTIVE"
         }
       ],
@@ -1393,7 +1527,7 @@
         "aliases": [],
         "apiName": "KotobaRegistryEntry",
         "datasources": [],
-        "description": "An entry in the Kotoba S-form registry mapping domain concepts to ontology types.",
+        "description": "A validated entry in the Kotoba S-form registry, binding domain concepts to ontology definitions.",
         "displayName": "Kotoba Registry Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1401,8 +1535,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entryId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaRegistryEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "conceptName": {
             "dataType": {
               "type": "string"
@@ -1439,12 +1585,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntryId",
-            "rid": "ri.KotobaRegistryEntry.entryId",
+            "displayName": "EntityId",
+            "rid": "ri.KotobaRegistryEntry.entityId",
             "status": {
               "type": "active"
             },
@@ -1475,48 +1621,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValid": {
+          "isValidated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsValid",
-            "rid": "ri.KotobaRegistryEntry.isValid",
+            "displayName": "IsValidated",
+            "rid": "ri.KotobaRegistryEntry.isValidated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mappedObjectType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MappedObjectType",
-            "rid": "ri.KotobaRegistryEntry.mappedObjectType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaRegistryEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RegisteredAt",
-            "rid": "ri.KotobaRegistryEntry.registeredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "registryVersion": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistryVersion",
-            "rid": "ri.KotobaRegistryEntry.registryVersion",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaRegistryEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1529,6 +1663,18 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.KotobaRegistryEntry.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidatedAt",
+            "rid": "ri.KotobaRegistryEntry.validatedAt",
             "status": {
               "type": "active"
             },
@@ -1550,14 +1696,14 @@
         },
         "rid": "ri.KotobaRegistryEntry",
         "status": "ACTIVE",
-        "titleProperty": "entryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WireComponent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1566,12 +1712,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "hostNodes",
+          "apiName": "corridor",
           "cardinality": "ONE",
-          "displayName": "hostNodes",
-          "foreignKeyPropertyApiName": "nodeId",
-          "linkTypeRid": "ri.AiueoNode.node-hosts-component.WireComponent",
-          "objectTypeApiName": "AiueoNode",
+          "displayName": "corridor",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WireCorridor.corridor-deploys-component.WireComponent",
+          "objectTypeApiName": "WireCorridor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "publications",
+          "cardinality": "MANY",
+          "displayName": "publications",
+          "linkTypeRid": "ri.WireComponent.component-publishes-via.WirePublication",
+          "objectTypeApiName": "WirePublication",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "registryEntry",
+          "cardinality": "ONE",
+          "displayName": "registryEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KotobaRegistryEntry.registry-entry-governs-component.WireComponent",
+          "objectTypeApiName": "KotobaRegistryEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1579,7 +1742,7 @@
         "aliases": [],
         "apiName": "WireComponent",
         "datasources": [],
-        "description": "A deployable software component within the Wire MCP component system.",
+        "description": "A deployable unit of the wire-mcp-component application, encompassing ClojureScript and TypeScript artifacts.",
         "displayName": "Wire Component",
         "icon": {
           "color": "#2D72D2",
@@ -1587,26 +1750,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "componentId",
+        "primaryKey": "entityId",
         "properties": {
-          "bundleSizeKb": {
+          "artifactSizeBytes": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "BundleSizeKb",
-            "rid": "ri.WireComponent.bundleSizeKb",
+            "displayName": "ArtifactSizeBytes",
+            "rid": "ri.WireComponent.artifactSizeBytes",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "componentId": {
+          "buildVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentId",
-            "rid": "ri.WireComponent.componentId",
+            "displayName": "BuildVersion",
+            "rid": "ri.WireComponent.buildVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WireComponent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1661,6 +1836,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WireComponent.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1685,36 +1872,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnabled": {
+          "isDeployed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnabled",
-            "rid": "ri.WireComponent.isEnabled",
+            "displayName": "IsDeployed",
+            "rid": "ri.WireComponent.isDeployed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeId",
-            "rid": "ri.WireComponent.nodeId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WireComponent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runtimeTarget": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuntimeTarget",
-            "rid": "ri.WireComponent.runtimeTarget",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WireComponent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1748,14 +1935,14 @@
         },
         "rid": "ri.WireComponent",
         "status": "ACTIVE",
-        "titleProperty": "componentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WireCorridor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1772,30 +1959,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "routes",
-          "cardinality": "ONE",
-          "displayName": "routes",
-          "foreignKeyPropertyApiName": "routeId",
-          "linkTypeRid": "ri.CorridorRoute.route-traverses-corridor.WireCorridor",
-          "objectTypeApiName": "CorridorRoute",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "publications",
-          "cardinality": "ONE",
-          "displayName": "publications",
-          "foreignKeyPropertyApiName": "publicationId",
-          "linkTypeRid": "ri.WirePublication.publication-belongs-to-corridor.WireCorridor",
-          "objectTypeApiName": "WirePublication",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "registryEntries",
-          "cardinality": "ONE",
-          "displayName": "registryEntries",
-          "foreignKeyPropertyApiName": "entryId",
-          "linkTypeRid": "ri.KotobaRegistryEntry.registry-entry-maps-concept.WireCorridor",
-          "objectTypeApiName": "KotobaRegistryEntry",
+          "apiName": "components",
+          "cardinality": "MANY",
+          "displayName": "components",
+          "linkTypeRid": "ri.WireCorridor.corridor-deploys-component.WireComponent",
+          "objectTypeApiName": "WireComponent",
           "status": "ACTIVE"
         }
       ],
@@ -1803,7 +1971,7 @@
         "aliases": [],
         "apiName": "WireCorridor",
         "datasources": [],
-        "description": "A logical corridor representing a network path segment within the Wire Corridor topology.",
+        "description": "The top-level corridor artifact that aggregates AIUEO nodes, routes, and components into a deployable WASM pipeline.",
         "displayName": "Wire Corridor",
         "icon": {
           "color": "#2D72D2",
@@ -1811,26 +1979,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "corridorId",
+        "primaryKey": "entityId",
         "properties": {
-          "bandwidthMbps": {
+          "activatedAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "BandwidthMbps",
-            "rid": "ri.WireCorridor.bandwidthMbps",
+            "displayName": "ActivatedAt",
+            "rid": "ri.WireCorridor.activatedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "corridorId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CorridorId",
-            "rid": "ri.WireCorridor.corridorId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WireCorridor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1873,12 +2041,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntryId",
-            "rid": "ri.WireCorridor.entryId",
+            "displayName": "EntityId",
+            "rid": "ri.WireCorridor.entityId",
             "status": {
               "type": "active"
             },
@@ -1921,48 +2089,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModified",
-            "rid": "ri.WireCorridor.lastModified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WireCorridor.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "latencyMs": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WireCorridor.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalNodeCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "LatencyMs",
-            "rid": "ri.WireCorridor.latencyMs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publicationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PublicationId",
-            "rid": "ri.WireCorridor.publicationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "routeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RouteId",
-            "rid": "ri.WireCorridor.routeId",
+            "displayName": "TotalNodeCount",
+            "rid": "ri.WireCorridor.totalNodeCount",
             "status": {
               "type": "active"
             },
@@ -1992,18 +2148,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wasmProvenanceHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WasmProvenanceHash",
+            "rid": "ri.WireCorridor.wasmProvenanceHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.WireCorridor",
         "status": "ACTIVE",
-        "titleProperty": "corridorId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WirePublication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2012,11 +2180,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "corridors",
-          "cardinality": "MANY",
-          "displayName": "corridors",
-          "linkTypeRid": "ri.WirePublication.publication-belongs-to-corridor.WireCorridor",
-          "objectTypeApiName": "WireCorridor",
+          "apiName": "component",
+          "cardinality": "ONE",
+          "displayName": "component",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WireComponent.component-publishes-via.WirePublication",
+          "objectTypeApiName": "WireComponent",
           "status": "ACTIVE"
         }
       ],
@@ -2024,7 +2193,7 @@
         "aliases": [],
         "apiName": "WirePublication",
         "datasources": [],
-        "description": "A published artifact or manifest within the Wire Corridor publication pipeline.",
+        "description": "A publication record that tracks the release and distribution of a wire corridor artifact to downstream consumers.",
         "displayName": "Wire Publication",
         "icon": {
           "color": "#2D72D2",
@@ -2032,14 +2201,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "publicationId",
+        "primaryKey": "entityId",
         "properties": {
-          "artifactFormat": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactFormat",
-            "rid": "ri.WirePublication.artifactFormat",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WirePublication.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2058,12 +2227,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "downstreamCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DownstreamCount",
+            "rid": "ri.WirePublication.downstreamCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.WirePublication.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WirePublication.entityId",
             "status": {
               "type": "active"
             },
@@ -2106,24 +2299,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationId",
-            "rid": "ri.WirePublication.publicationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WirePublication.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationTitle": {
+          "publicationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationTitle",
-            "rid": "ri.WirePublication.publicationTitle",
+            "displayName": "PublicationDigest",
+            "rid": "ri.WirePublication.publicationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationTag": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationTag",
+            "rid": "ri.WirePublication.publicationTag",
             "status": {
               "type": "active"
             },
@@ -2136,6 +2341,18 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.WirePublication.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WirePublication.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2165,13 +2382,70 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "version": {
+          }
+        },
+        "rid": "ri.WirePublication",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "wireCorridorAiueoGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "wireCorridorAiueoGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.wire-corridor-aiueo-to-repository-anchor.AiueoNode",
+          "objectTypeApiName": "AiueoNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Version",
-            "rid": "ri.WirePublication.version",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2179,59 +2453,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.WirePublication",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "publicationId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "wireCorridorAiueoDomainItems",
+          "cardinality": "MANY",
+          "displayName": "wireCorridorAiueoDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.wire-corridor-aiueo-to-canonical-parent.AiueoNode",
+          "objectTypeApiName": "AiueoNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppWire",
-    "description": "Ontology for the Wire Corridor network topology, corridor routing, and AIUEOS publication pipeline used in the app-wire product.",
-    "displayName": "Wire Corridor Ontology",
+    "description": "Governed ontology for the network-awai/app-wire system, modelling AIUEO nodes, corridor routes, wire components, Kotoba registry entries, and publication artifacts across the WASM-to-TypeScript deploy",
+    "displayName": "Wire Corridor AIUEO Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-wire-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

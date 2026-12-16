@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateKotobaEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     conceptName: {
       displayName: 'ConceptName';
       multiplicity: false;
@@ -29,8 +35,8 @@ export namespace validateKotobaEntry {
       nullable: false;
       type: 'boolean';
     };
-    entryId: {
-      displayName: 'EntryId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,34 +53,34 @@ export namespace validateKotobaEntry {
       nullable: false;
       type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
+    isValidated: {
+      displayName: 'IsValidated';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    mappedObjectType: {
-      displayName: 'MappedObjectType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    registryVersion: {
-      displayName: 'RegistryVersion';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
+      type: 'timestamp';
+    };
+    validatedAt: {
+      displayName: 'ValidatedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
     validationDigest: {
@@ -86,30 +92,32 @@ export namespace validateKotobaEntry {
   };
 
   /**
-   * Runs validation on a KotobaRegistryEntry and updates the isValid flag.
+   * Runs Kotoba S-form validation against a registry entry, computing the validation digest and setting execution mode.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly conceptName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entryId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isValidated: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly mappedObjectType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly registryVersion: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +125,7 @@ export namespace validateKotobaEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs validation on a KotobaRegistryEntry and updates the isValid flag.
+     * Runs Kotoba S-form validation against a registry entry, computing the validation digest and setting execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateKotobaEntry.Params,
@@ -132,29 +140,30 @@ export namespace validateKotobaEntry {
 }
 
 /**
- * Runs validation on a KotobaRegistryEntry and updates the isValid flag.
+ * Runs Kotoba S-form validation against a registry entry, computing the validation digest and setting execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} conceptName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entryId
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
- * @param {ActionParam.PrimitiveType<"string">} mappedObjectType
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
- * @param {ActionParam.PrimitiveType<"string">} registryVersion
+ * @param {ActionParam.PrimitiveType<"boolean">} isValidated
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} validatedAt
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateKotobaEntry extends ActionDefinition<validateKotobaEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateKotobaEntry';
-    description: 'Runs validation on a KotobaRegistryEntry and updates the isValid flag.';
+    description: 'Runs Kotoba S-form validation against a registry entry, computing the validation digest and setting execution mode.';
     displayName: 'Validate Kotoba Entry';
     modifiedEntities: {
       KotobaRegistryEntry: {

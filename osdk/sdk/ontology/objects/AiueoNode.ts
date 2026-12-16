@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { WireCorridor } from './WireCorridor.js';
-import type { WireComponent } from './WireComponent.js';
+import type { CorridorRoute } from './CorridorRoute.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +20,35 @@ import type {
 
 export namespace AiueoNode {
   export type PropertyKeys =
-    | 'capacityUnits'
-    | 'corridorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnline'
-    | 'nodeId'
-    | 'nodeName'
-    | 'nodeType'
+    | 'isActive'
+    | 'nodeIndex'
+    | 'nodeLabel'
+    | 'ontologyVerificationState'
     | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly components: WireComponent.ObjectSet;
-    readonly corridors: $SingleLinkAccessor<WireCorridor>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly corridor: $SingleLinkAccessor<WireCorridor>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly routes: $SingleLinkAccessor<CorridorRoute>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityUnits'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityUnits: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CorridorId'
-     */
-    readonly corridorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,6 +64,12 @@ export namespace AiueoNode {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +82,39 @@ export namespace AiueoNode {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnline'
+     *   display name: 'IsActive'
      */
-    readonly isOnline: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeId'
+     *   display name: 'NodeIndex'
      */
-    readonly nodeId: $PropType['string'];
+    readonly nodeIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeName'
+     *   display name: 'NodeLabel'
      */
-    readonly nodeName: $PropType['string'] | undefined;
+    readonly nodeLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nodeType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegisteredAt'
      */
     readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +148,16 @@ export interface AiueoNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AiueoNode';
-  primaryKeyApiName: 'nodeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AiueoNode.ObjectSet;
     props: AiueoNode.Props;
     linksType: AiueoNode.Links;
     strictProps: AiueoNode.StrictProps;
-    requiredProps: 'nodeId';
+    requiredProps: 'entityId';
     apiName: 'AiueoNode';
-    description: 'A node in the AIUEOS network graph, representing a compute or routing endpoint.';
+    description: 'A single node in the AIUEO graph representing a logical processing unit within the wire corridor topology.';
     displayName: 'AIUEO Node';
     icon: {
       type: 'blueprint';
@@ -155,31 +166,27 @@ export interface AiueoNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      components: $ObjectMetadata.Link<WireComponent, true>;
-      corridors: $ObjectMetadata.Link<WireCorridor, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      corridor: $ObjectMetadata.Link<WireCorridor, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      routes: $ObjectMetadata.Link<CorridorRoute, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'nodeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityUnits'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityUnits: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CorridorId'
-       */
-      corridorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,6 +202,12 @@ export interface AiueoNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +220,39 @@ export interface AiueoNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnline'
+       *   display name: 'IsActive'
        */
-      isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeId'
+       *   display name: 'NodeIndex'
        */
-      nodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      nodeIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeName'
+       *   display name: 'NodeLabel'
        */
-      nodeName: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeType'
+       *   display name: 'OntologyVerificationState'
        */
-      nodeType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegisteredAt'
        */
       registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +268,7 @@ export interface AiueoNode extends $ObjectTypeDefinition {
     };
     rid: 'ri.AiueoNode';
     status: 'ACTIVE';
-    titleProperty: 'nodeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +278,7 @@ export const AiueoNode = {
   type: 'object',
   apiName: 'AiueoNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'nodeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AiueoNode',
